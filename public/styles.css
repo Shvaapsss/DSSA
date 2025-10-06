@@ -1,0 +1,15 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+.done {
+  text-decoration: line-through;
+  color: grey;
+}
+button {
+  margin-left: 5px;
+}
+nav a {
+  margin-right: 10px;
+}

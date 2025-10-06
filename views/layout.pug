@@ -1,0 +1,14 @@
+doctype html
+html
+  head
+    title= title
+    link(rel="stylesheet", href="/styles.css")
+  body
+    header
+      h1= title
+      nav
+        a(href="/") Главная
+        a(href="/new") Добавить задачу
+        a(href="/about") О нас
+    main
+      block content

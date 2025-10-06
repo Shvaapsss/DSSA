@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  h2= title
+
+  form(action="/", method="get")
+    select(name="status", onchange="this.form.submit()")
+      option(value="all" selected=(status==='all')) Все задачи
+      option(value="active" selected=(status==='active')) Активные задачи
+      option(value="completed" selected=(status==='completed')) Выполненные задачи
+
+  if todos && todos.length
+    ul
+      each todo in todos
+        li
+          form(action=`/${todo.id}/toggle`, method="post", style="display:inline")
+            button(type="submit")= todo.done ? "✅" : "⬜"
+          span(class=todo.done ? "done" : "") #{todo.title}
+          form(action=`/${todo.id}/delete`, method="post", style="display:inline")
+            button(type="submit") ❌
+  else
+    p Нет задач.
+
+  p
+    a(href="/new") ➕ Добавить задачу
